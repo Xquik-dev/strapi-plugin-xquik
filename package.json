@@ -57,7 +57,7 @@
     "@strapi/strapi": "^5"
   },
   "overrides": {
-    "minimatch": "11.0.4"
+    "minimatch": "11.0.9"
   },
   "engines": {
     "node": ">=20.0.0 <=26.x.x"
