@@ -1,7 +1,7 @@
 {
   "name": "strapi-plugin-xquik",
   "version": "1.0.1",
-  "description": "Search X posts & read profiles from Strapi 5 with the Xquik X Twitter data API.",
+  "description": "Search tweets & X (Twitter) profiles in Strapi 5 with Xquik tweet API.",
   "keywords": [
     "strapi",
     "strapi-plugin",
@@ -69,6 +69,6 @@
     "kind": "plugin",
     "name": "xquik",
     "displayName": "Xquik",
-    "description": "Search X posts & read profiles from Strapi 5 with the Xquik X Twitter data API."
+    "description": "Search tweets & X (Twitter) profiles in Strapi 5 with Xquik tweet API."
   }
 }
