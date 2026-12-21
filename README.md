@@ -232,7 +232,7 @@ Read the [TwitterAPI.io migration guide](https://docs.xquik.com/alternatives/twi
 
 ### Do I need an X (Twitter) developer account?
 
-No. Run Twitter search without an X account using 1 Xquik API key on Xquik's own infrastructure.
+No. Run Twitter search without account credentials using 1 Xquik API key on Xquik's own infrastructure.
 This plugin runs public reads only.
 You need no X developer approval or X (Twitter) developer account.
 Connected X (Twitter) accounts handle only posting and write actions.
