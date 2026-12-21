@@ -1,4 +1,4 @@
-# Tweet API Plugin for Strapi 5 by Xquik
+# X (Twitter) Tweet API Plugin for Strapi 5 by Xquik
 
 [![Framer builds a tweet ticker with Xquik](https://img.youtube.com/vi/4UOSpoOoC3Y/maxresdefault.jpg)](https://youtu.be/4UOSpoOoC3Y?t=367)
 
@@ -185,7 +185,7 @@ It uses pay-as-you-go credits with no monthly subscription needed and no free ti
 - **Public reads.** 1 credit per delivered tweet, profile, reply, follower, or trends list.
 - **Posts and replies.** 30 credits per post or reply, plus 2 credits per started MB of media.
 - **DMs and standard writes.** 10 credits per completed DM, like, repost, bookmark, or follow.
-- **Active monitors.** 30 credits per hour. Checks, stored events, and webhooks are included.
+- **Active monitors.** 30 credits per active monitor-hour. Checks, stored events, and webhooks are included.
 - **Zero-charge guarantee.** 0 credits on empty, failed, or filtered searches.
 
 See [X API pricing](https://docs.xquik.com/guides/billing) or check [billing](https://dashboard.xquik.com/en/billing) for every plan.
@@ -205,20 +205,36 @@ Create a wallet with a random UUID v4 `Idempotency-Key` from `uuidgen`, complete
 
 ```sh
 idempotency_key=$(uuidgen | tr '[:upper:]' '[:lower:]')
-curl -sS -X POST https://xquik.com/api/v1/guest-wallets \
+curl -fsS -X POST https://xquik.com/api/v1/guest-wallets \
   -H "Content-Type: application/json" \
   -H "Idempotency-Key: $idempotency_key" \
   -d '{"amount_minor": 1000, "currency": "usd"}'
 ```
 
-Direct MPP HTTP 402 with Tempo USDC covers only the 21 fixed-price single-lookup GET routes in Xquik's OpenAPI spec: single tweet, tweet embed, tweet translation, user profile, follow check, X Article at USD 0.00075, trends and its `/trends` alias, community info and analytics, list info, broadcast, Space and Space replay, and 7 sports routes.
+Direct MPP HTTP 402 with Tempo USDC covers only the 21 fixed-price single-lookup GET routes in Xquik's OpenAPI spec.
+Those 21 routes cover single tweet, tweet embed, tweet translation, user profile, follow check, X Article at USD 0.00075, trends and its `/trends` alias, community info and analytics, list info, broadcast, Space and Space replay, and 7 sports routes.
 The 20 non-article MPP routes cost USD 0.00015 each.
 Direct MPP does not cover tweet search or timelines.
 Use Guest Wallets or an account API key for search and timelines, and follow the [MPP quickstart](https://docs.xquik.com/mpp/quickstart) for the 21 direct MPP routes.
 
 For MCP clients, connect `https://xquik.com/mcp` per the [MCP guide](https://docs.xquik.com/mcp/overview).
-Code Mode loads 4 tools: `docs`, `search`, `execute`, and `whoami`.
+Code Mode loads 4 tools (`docs`, `search`, `execute`, and `whoami`).
 Connect `https://xquik.com/mcp?codemode=false` when a client needs native MCP tools.
+
+## Create a support ticket
+
+AI agents can open an Xquik Support ticket through REST or MCP with a full-access Xquik API key.
+Use `POST https://xquik.com/api/v1/support/tickets` for REST, or connect `https://xquik.com/mcp` for MCP.
+
+1. Send `POST /api/v1/support/tickets` with JSON fields `subject` and `body`.
+2. Pass a random UUID v4 in the `Idempotency-Key` header for retries.
+3. Save the ticket's `publicId` as `{id}`, or `public_id` in MCP.
+4. Check status and replies with `GET /api/v1/support/tickets/{id}`.
+5. Add details with `POST /api/v1/support/tickets/{id}/messages` and a JSON `body` field.
+
+Keep `subject` between 1 and 500 characters, and keep `body` between 1 and 10,000 characters.
+Include the goal, expected result, endpoint name, sanitized inputs, HTTP status, error code, and `x-request-id` header.
+Remove API keys, credentials, cookies, and private data before you send a report.
 
 ## Migrate from TwitterAPI.io
 
