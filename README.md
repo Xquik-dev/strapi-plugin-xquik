@@ -1,13 +1,14 @@
-# Tweet API Plugin for Strapi 5 by Xquik
+# Tweet API plugin for Strapi 5 by Xquik
 
 [![Framer builds a tweet ticker with Xquik](https://img.youtube.com/vi/4UOSpoOoC3Y/maxresdefault.jpg)](https://youtu.be/4UOSpoOoC3Y?t=367)
 
 [Watch Framer build a tweet ticker with Xquik, from 6:07](https://youtu.be/4UOSpoOoC3Y?t=367).
-This Strapi plugin calls the Xquik API.
+This Strapi plugin calls the Xquik X (Twitter) API.
 
 Use this Strapi tweet API plugin to search tweets, Twitter posts & Twitter profiles.
-It registers an `xquik` TypeScript Twitter API service on your Strapi 5 server.
+It registers an `xquik` TypeScript X (Twitter) API service on your Strapi 5 server.
 Run Twitter search & tweet search to pull Twitter data into your CMS.
+Scrape tweets on demand from your Strapi 5 backend.
 
 Xquik is the world's fastest and cheapest X (Twitter) scraper service with the most complete X (Twitter) data.
 Most other Apify Actors charge before filtering or deduplication.
@@ -32,8 +33,8 @@ Strapi 5 enables the plugin on its next start.
 
 ## Add your API key
 
-Copy a key from [your Xquik account](https://dashboard.xquik.com/en/api-keys).
-Public reads need no X API key or Twitter API key from X Corp.
+Copy an X (Twitter) API key from [your Xquik account](https://dashboard.xquik.com/en/api-keys).
+Public reads need no X (Twitter) API key from X Corp.
 Add `XQUIK_API_KEY` to your app's `.env` file.
 
 ```sh
@@ -43,7 +44,8 @@ XQUIK_API_KEY=xq_...
 ## Search X (Twitter) posts for your CMS
 
 Search Twitter posts from any Strapi controller, service or lifecycle hook.
-Fetch structured X data from Xquik's Twitter scraper API to embed tweets.
+Fetch structured X (Twitter) data from Xquik's Twitter scraper API to embed tweets.
+Use tweet metadata for Twitter embed cards or to embed tweet feeds in Strapi.
 
 ```js
 const page = await strapi
@@ -70,7 +72,7 @@ Checked on 2026-12-14. See each number with its date & source on [xquik.com/en/b
 
 ## Search fields
 
-`searchPosts(query)` takes these fields.
+`searchPosts(query)` calls `GET /api/v1/x/tweets/search` with these fields.
 
 | Field | Type | Use |
 | --- | --- | --- |
@@ -81,10 +83,11 @@ Checked on 2026-12-14. See each number with its date & source on [xquik.com/en/b
 
 It also passes every other filter in the [search API reference](https://docs.xquik.com/api-reference/x/search-tweets).
 Filter by `language`, `minLikes`, `sinceDate` & `untilDate` for Twitter search by date.
-`q` accepts [Twitter search operators](https://github.com/Xquik-dev/x-twitter-advanced-search) like `from:` & `since:` for Twitter advanced search.
+Search tweets by date or pass `sinceTime` & `untilTime` for exact ISO bounds.
+`q` accepts [Twitter search operators](https://github.com/Xquik-dev/x-twitter-advanced-search) like `from:` & `since:` for advanced Twitter search.
 
 It returns `{ tweets, has_next_page, next_cursor }`.
-Each post has an `id`.
+Each public tweet has an `id` for tweet lookup & deduplication.
 It also has fields such as `text`, `createdAt`, `likeCount`, `viewCount` & `author`.
 
 To read the next page, pass `next_cursor` as `cursor` with the same filters.
@@ -96,7 +99,8 @@ Stop when `has_next_page` is `false`.
 const profile = await strapi.plugin("xquik").service("xquik").getUser("NASA");
 ```
 
-`getUser(id)` takes a user ID, a username or a profile URL.
+`getUser(id)` calls `GET /api/v1/x/users/{id}` for a Twitter profile viewer or profile lookup.
+Pass a user ID, a username or a profile URL.
 A username works with or without `@`.
 It returns the profile with `id`, `username` & `name`.
 It also has fields such as `description`, `followers`, `following` & `verified`.
@@ -136,10 +140,11 @@ Its `status` holds the HTTP status when the API answered.
 | `code` | `status` | Next step |
 | --- | --- | --- |
 | `missing_api_key` | `undefined` | Set `XQUIK_API_KEY` or `apiKey`. |
+| `invalid_user` | `undefined` | Pass a valid user ID, username or profile URL. |
 | `network_error` | `undefined` | The request failed or took over 30 seconds. Retry. |
 | `unauthenticated` | `401` | Check your API key. |
 | `insufficient_credits` | `402` | Add credits in your Xquik dashboard. |
-| `rate_limit_exceeded` | `429` | Wait, then retry. |
+| `rate_limit_exceeded` | `429` | Wait for `Retry-After`, then retry. |
 | `http_error` | The status | The API sent an error without a JSON body. Retry. |
 | `invalid_response` | The status | The response didn't match the contract. Update the plugin. |
 
@@ -167,24 +172,40 @@ module.exports = ({ strapi }) => ({
 });
 ```
 
+## X (Twitter) API pricing
+
+X (Twitter) API reads cost $0.00015 per delivered tweet or profile on pay-as-you-go.
+Empty filtered searches cost nothing.
+Monthly plans start at $20 a month, down to $0.00012 per credit on Business.
+Unused plan credits carry over every billing period.
+See [X API pricing](https://docs.xquik.com/guides/billing) and X (Twitter) API cost for every plan.
+
+## Rate limits
+
+Read endpoints allow 500 requests per second per account.
+Requests over the limit return `429` (`rate_limit_exceeded`) with a `Retry-After` header.
+See the [rate limits guide](https://docs.xquik.com/guides/rate-limits) to handle Twitter rate limit exceeded responses.
+
 ## Questions
 
 ### Do I need an X (Twitter) developer account?
 
 No. Run Twitter search without account credentials using 1 Xquik API key.
 This plugin runs public reads only.
-You need no X developer account or Twitter developer account.
+You need no X developer approval or X (Twitter) developer account.
 X account actions like posting & bookmarking need a connected X account.
 
 ### Is this the official X (Twitter) API?
 
-No. Xquik runs an independent [X API alternative](https://docs.xquik.com/alternatives/x-api) & Twitter API alternative.
-This plugin calls Xquik's Twitter data API, not the official Twitter API.
+No. Xquik runs an independent [X API alternative](https://docs.xquik.com/alternatives/x-api).
+This plugin calls Xquik's Twitter data API, not the official X (Twitter) API.
 
 ### How does Xquik X (Twitter) API pricing work?
 
 Xquik charges only for delivered, unique, filter-matching results.
-See [X API pricing & Twitter API pricing](https://docs.xquik.com/guides/billing) for current plans & live prices.
+Pay-as-you-go costs $0.00015 per tweet or profile.
+Monthly plans save up to 20% per credit.
+See [X (Twitter) API pricing](https://docs.xquik.com/guides/billing) for current plans & live prices.
 
 ## More Xquik tools
 
