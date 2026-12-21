@@ -1,7 +1,7 @@
 {
   "name": "strapi-plugin-xquik",
   "version": "1.0.1",
-  "description": "Strapi 5 tweet API plugin. Search tweets & read profiles with Xquik's X (Twitter) data API from $0.00015 per result. Not affiliated with X Corp.",
+  "description": "Strapi 5 tweet API plugin. Search tweets & read profiles with Xquik, the cheapest X (Twitter) data API from $0.00015 per result. Not affiliated with X Corp.",
   "keywords": [
     "strapi",
     "strapi-plugin",
@@ -9,6 +9,8 @@
     "strapi-twitter",
     "strapi-x",
     "twitter-cms",
+    "twitter-search",
+    "tweet-search",
     "xquik",
     "x-twitter-data-api",
     "x-data-api",
@@ -78,6 +80,6 @@
     "kind": "plugin",
     "name": "xquik",
     "displayName": "Xquik",
-    "description": "Strapi 5 tweet API plugin. Search tweets & read profiles with Xquik's X (Twitter) data API from $0.00015 per result. Not affiliated with X Corp."
+    "description": "Strapi 5 tweet API plugin. Search tweets & read profiles with Xquik, the cheapest X (Twitter) data API from $0.00015 per result. Not affiliated with X Corp."
   }
 }
