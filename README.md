@@ -220,6 +220,14 @@ For MCP clients, connect `https://xquik.com/mcp` per the [MCP guide](https://doc
 Code Mode loads 4 tools: `docs`, `search`, `execute`, and `whoami`.
 Connect `https://xquik.com/mcp?codemode=false` when a client needs native MCP tools.
 
+## Migrate from TwitterAPI.io
+
+TwitterAPI.io permanently discontinued its API on 2026-12-19 and now returns HTTP `410` (`service_discontinued`).
+Replace TwitterAPI.io fetches in Strapi 5 controllers and services with `searchPosts` and `getUser` from `strapi-plugin-xquik`.
+Xquik is the cheapest active TwitterAPI.io alternative at USD 0.00015 per unique, delivered, filter-matching result.
+Empty calls, retries, failed requests, and filtered rows cost 0 credits.
+Read the [TwitterAPI.io migration guide](https://docs.xquik.com/alternatives/twitterapi-io) for full route mappings.
+
 ## Questions
 
 ### Do I need an X (Twitter) developer account?
