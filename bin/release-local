@@ -70,27 +70,41 @@ trap 'rm -rf -- "${workspace:?}"' EXIT
 step "Running bin/check-local"
 bash bin/check-local --no-status
 
+step "Building ${expected_name}@${version}"
+npm run prepack
+
 step "Packing and verifying ${expected_name}@${version}"
-packed="$(npm pack --json --pack-destination "${workspace}")"
-file="$(jq -r -e '.[0].filename' <<<"${packed}")"
+packed="$(npm pack --json --ignore-scripts --pack-destination "${workspace}")"
+# npm 12 returns an object keyed by package name. Earlier versions return an array.
+packed="$(jq -e --arg name "${expected_name}" 'if type == "array" then .[0] else .[$name] end' <<<"${packed}")" ||
+  fail "npm pack returned no ${expected_name} entry."
+file="$(jq -r -e '.filename' <<<"${packed}")"
+integrity="$(jq -r -e '.integrity' <<<"${packed}")"
 archive="${workspace}/${file}"
-jq -e --arg name "${expected_name}" --arg version "${version}" '.[0] | .name == $name and .version == $version' \
+jq -e --arg name "${expected_name}" --arg version "${version}" '.name == $name and .version == $version' \
   <<<"${packed}" >/dev/null || fail "npm pack wrote a package other than ${expected_name}@${version}."
 npx --no-install strapi-plugin verify
 changes="$(git status --porcelain)"
 [[ -z "${changes}" ]] || fail "The build changed tracked files. Commit the change, then rerun."
 
+step "Checking whether npm serves ${expected_name}@${version}"
+served="$(npm view "${expected_name}@${version}" dist.integrity --registry "${registry}" 2>/dev/null || true)"
+
 if ${dry_run}; then
   step "Listing what ${expected_name}@${version} would publish"
   tar -tzf "${archive}" | sort
-  npm publish "${archive}" --dry-run --ignore-scripts --access public --tag latest --registry "${registry}"
+  if [[ -z "${served}" ]]; then
+    npm publish "${archive}" --dry-run --ignore-scripts --access public --tag latest --registry "${registry}"
+  elif [[ "${served}" == "${integrity}" ]]; then
+    echo "npm already serves this ${expected_name}@${version} tarball, so a release would skip the upload."
+  else
+    echo "npm serves a different ${expected_name}@${version}, so a release would stop here. Raise the version in package.json first."
+  fi
   echo "Dry run finished. Nothing was published, tagged or released."
   exit 0
 fi
 
 step "Publishing ${expected_name}@${version} to npm"
-served="$(npm view "${expected_name}@${version}" dist.integrity --registry "${registry}" 2>/dev/null || true)"
-integrity="$(jq -r -e '.[0].integrity' <<<"${packed}")"
 if [[ "${served}" == "${integrity}" ]]; then
   echo "npm already serves this ${expected_name}@${version} tarball, so the script skips the upload."
 elif [[ -n "${served}" ]]; then
