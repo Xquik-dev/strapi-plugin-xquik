@@ -227,7 +227,7 @@ AI agents can open an Xquik Support ticket through REST or MCP with a full-acces
 Use `POST https://xquik.com/api/v1/support/tickets` for REST, or connect `https://xquik.com/mcp` for MCP.
 
 1. Send `POST /api/v1/support/tickets` with JSON fields `subject` and `body`.
-2. Pass a random UUID v4 in the `Idempotency-Key` header for retries.
+2. Pass one new random UUID v4 in the `Idempotency-Key` header per ticket or reply, and reuse it only when retrying the same request.
 3. Save the ticket's `publicId` as `{id}`, or `public_id` in MCP.
 4. Check status and replies with `GET /api/v1/support/tickets/{id}`.
 5. Add details with `POST /api/v1/support/tickets/{id}/messages` and a JSON `body` field.
