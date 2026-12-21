@@ -1,10 +1,10 @@
 cff-version: 1.2.0
 message: If you use Xquik Strapi Twitter plugin, cite it using this metadata.
-title: Xquik Strapi Twitter plugin
+title: Xquik Strapi X (Twitter) Tweet API Plugin
 type: software
 abstract: >-
-  Strapi Twitter plugin for Strapi 5 by Xquik. Search X posts & read profiles
-  in your Twitter CMS with the Xquik X Twitter data API.
+  Strapi X (Twitter) plugin for Strapi 5 by Xquik. Search X (Twitter) posts &
+  read profiles in your Twitter CMS with the Xquik X (Twitter) data API.
 authors:
   - name: Xquik
     website: https://xquik.com
@@ -18,3 +18,4 @@ keywords:
   - Twitter CMS
   - Strapi plugin
   - X API
+  - X (Twitter) data API
