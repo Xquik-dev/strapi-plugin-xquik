@@ -1,11 +1,13 @@
 # Tweet API Plugin for Strapi 5 by Xquik
 
-[![Framer builds a tweet ticker with Xquik](https://img.youtube.com/vi/4UOSpoOoC3Y/maxresdefault.jpg)](https://youtu.be/4UOSpoOoC3Y?t=367)\
+[![Framer builds a tweet ticker with Xquik](https://img.youtube.com/vi/4UOSpoOoC3Y/maxresdefault.jpg)](https://youtu.be/4UOSpoOoC3Y?t=367)
+
 [Watch Framer build a tweet ticker with Xquik, from 6:07](https://youtu.be/4UOSpoOoC3Y?t=367).
 This Strapi plugin calls the Xquik API.
 
-Use this Strapi tweet API plugin by Xquik to search tweets & profiles.
-It adds an `xquik` service to your Strapi 5 server.
+Use this Strapi tweet API plugin to search tweets, Twitter posts & Twitter profiles.
+It registers an `xquik` TypeScript Twitter API service on your Strapi 5 server.
+Run Twitter search & tweet search to pull Twitter data into your CMS.
 
 Xquik is the world's fastest and cheapest X (Twitter) scraper service with the most complete X (Twitter) data.
 Most other Apify Actors charge before filtering or deduplication.
@@ -30,8 +32,9 @@ Strapi 5 enables the plugin on its next start.
 
 ## Add your API key
 
-Copy a key from [your Xquik account](https://dashboard.xquik.com/en/account?tab=api-keys).
-Add it to your app's `.env` file.
+Copy a key from [your Xquik account](https://dashboard.xquik.com/en/api-keys).
+Public reads need no X API key or Twitter API key from X Corp.
+Add `XQUIK_API_KEY` to your app's `.env` file.
 
 ```sh
 XQUIK_API_KEY=xq_...
@@ -39,7 +42,8 @@ XQUIK_API_KEY=xq_...
 
 ## Search X (Twitter) posts for your CMS
 
-Call the service from any controller, service or lifecycle hook.
+Search Twitter posts from any Strapi controller, service or lifecycle hook.
+Fetch structured X data from Xquik's Twitter scraper API to embed tweets.
 
 ```js
 const page = await strapi
@@ -76,8 +80,8 @@ Checked on 2026-12-14. See each number with its date & source on [xquik.com/en/b
 | `queryType` | string | `Latest` lists new posts first. `Top` lists high-engagement posts first. |
 
 It also passes every other filter in the [search API reference](https://docs.xquik.com/api-reference/x/search-tweets).
-Examples are `language`, `minLikes`, `sinceDate` & `untilDate`.
-`q` takes [X (Twitter) search operators](https://github.com/Xquik-dev/x-twitter-advanced-search), such as `from:` & `since:`.
+Filter by `language`, `minLikes`, `sinceDate` & `untilDate` for Twitter search by date.
+`q` accepts [Twitter search operators](https://github.com/Xquik-dev/x-twitter-advanced-search) like `from:` & `since:` for Twitter advanced search.
 
 It returns `{ tweets, has_next_page, next_cursor }`.
 Each post has an `id`.
@@ -96,7 +100,7 @@ const profile = await strapi.plugin("xquik").service("xquik").getUser("NASA");
 A username works with or without `@`.
 It returns the profile with `id`, `username` & `name`.
 It also has fields such as `description`, `followers`, `following` & `verified`.
-The [profile API reference](https://docs.xquik.com/api-reference/x/get-user) lists every field.
+The [profile API reference](https://docs.xquik.com/api-reference/x/twitter-profile-lookup) lists every field.
 
 ## Configure
 
@@ -167,13 +171,20 @@ module.exports = ({ strapi }) => ({
 
 ### Do I need an X (Twitter) developer account?
 
-No. Public reads need only an Xquik API key.
-Private reads & account actions need a connected X (Twitter) account.
+No. Run Twitter search without account credentials using 1 Xquik API key.
+This plugin runs public reads only.
+You need no X developer account or Twitter developer account.
+X account actions like posting & bookmarking need a connected X account.
 
 ### Is this the official X (Twitter) API?
 
-No. Xquik runs its own REST API.
-The plugin calls that API, not the official X (Twitter) API.
+No. Xquik runs an independent [X API alternative](https://docs.xquik.com/alternatives/x-api) & Twitter API alternative.
+This plugin calls Xquik's Twitter data API, not the official Twitter API.
+
+### How does Xquik X (Twitter) API pricing work?
+
+Xquik charges only for delivered, unique, filter-matching results.
+See [X API pricing & Twitter API pricing](https://docs.xquik.com/guides/billing) for current plans & live prices.
 
 ## More Xquik tools
 
