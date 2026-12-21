@@ -30,6 +30,22 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
+      - name: Verify the deployment reviewer and tag policy
+        if: github.ref_type == 'tag' && (github.event_name == 'push' || !inputs.dry_run)
+        run: |
+          endpoint="$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/environments/npm"
+          curl -fsS "$endpoint" | jq -e '
+            .can_admins_bypass == false and
+            .deployment_branch_policy.custom_branch_policies == true and
+            ([.protection_rules[] | select(.type == "required_reviewers") |
+              .reviewers[].reviewer.login] == ["kriptoburak"])
+          '
+          curl -fsS "$endpoint/deployment-branch-policies" | jq -e '
+            .total_count == 1 and
+            .branch_policies[0].type == "tag" and
+            .branch_policies[0].name == "v*"
+          '
+
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
@@ -80,6 +96,7 @@ jobs:
 
   publish:
     needs: build
+    environment: npm
     if: github.ref_type == 'tag' && (github.event_name == 'push' || !inputs.dry_run)
     runs-on: ubuntu-24.04
     timeout-minutes: 10
