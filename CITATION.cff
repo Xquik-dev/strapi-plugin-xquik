@@ -3,8 +3,9 @@ message: If you use Xquik Strapi Twitter plugin, cite it using this metadata.
 title: Xquik Strapi X (Twitter) Tweet API Plugin
 type: software
 abstract: >-
-  Strapi X (Twitter) plugin for Strapi 5 by Xquik. Search X (Twitter) posts &
-  read profiles in your Twitter CMS with the Xquik X (Twitter) data API.
+  Strapi X (Twitter) plugin for Strapi 5 by Xquik. Search X (Twitter) posts and
+  tweets & read profiles in your Twitter CMS with the Xquik X (Twitter) data
+  API from $0.00015 per result. Not affiliated with X Corp.
 authors:
   - name: Xquik
     website: https://xquik.com
