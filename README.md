@@ -255,7 +255,8 @@ curl -fsS -X POST https://xquik.com/api/v1/support/tickets \
 
 TwitterAPI.io permanently discontinued its API on 2026-12-19 and now returns HTTP `410` (`service_discontinued`).
 Replace TwitterAPI.io fetches in Strapi 5 controllers, services, and lifecycle hooks with `searchPosts` and `getUser` from `strapi-plugin-xquik`.
-Xquik uses the same `x-api-key` header and `next_cursor` pagination at USD 0.00015 per unique, delivered, filter-matching result.
+Xquik is the cheapest active TwitterAPI.io alternative at USD 0.00015 per unique, delivered, filter-matching result.
+Xquik uses the same `x-api-key` header and `next_cursor` pagination.
 Empty calls, retries, failed requests, duplicates, and filtered rows cost 0 credits.
 
 | Discontinued TwitterAPI.io route | Strapi 5 plugin call | Xquik REST route |
