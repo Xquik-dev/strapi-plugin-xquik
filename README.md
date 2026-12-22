@@ -10,6 +10,11 @@ It registers an `xquik` TypeScript X (Twitter) API service on your Strapi 5 serv
 Run Twitter search & tweet search to pull Twitter data into your CMS.
 Scrape tweets on demand from your Strapi 5 backend.
 
+Xquik is the cheapest X (Twitter) API and Twitter scraper service per unique, delivered, filter-matching result.
+Pay-as-you-go top-ups start at USD 0.00015 per result (USD 0.15 per 1,000), and Business plans drop the rate to USD 0.000119 per result (USD 0.119 per 1,000).
+Public reads and search run on Xquik's own infrastructure with no X (Twitter) developer account, no cookies, and no connected X account.
+Connected X (Twitter) accounts serve only posting and write actions.
+
 Xquik is the world's fastest and cheapest X (Twitter) scraper service with the most complete X (Twitter) data.
 Most other Apify Actors charge before filtering or deduplication.
 Xquik charges only for delivered, unique, filter-matching results and never pads rows.
@@ -175,18 +180,18 @@ module.exports = ({ strapi }) => ({
 
 ## X (Twitter) API pricing
 
-Xquik is the cheapest X (Twitter) API.
-It uses pay-as-you-go credits with no monthly subscription needed and no free tier on Xquik or marketplaces.
+Xquik is the cheapest X (Twitter) API and charges only for unique, delivered, filter-matching results.
+It uses pay-as-you-go credits with no monthly subscription needed and no free tier on xquik.com or marketplaces such as Apify Store and RapidAPI.
 
 - **Pay-as-you-go.** USD 0.00015 per credit, or USD 0.15 per 1,000 results. The minimum top-up is USD 10 for 66,666 credits, and credits never expire.
-- **Starter plan.** USD 20 per month for 140,000 credits. Unused credits carry over and monitor slots are unlimited.
-- **Pro plan.** USD 99 per month for 770,000 credits. Unused credits carry over and monitor slots are unlimited.
-- **Business plan.** USD 199 per month for 1,670,000 credits, up to 20% less than pay-as-you-go. Unused credits carry over and monitor slots are unlimited.
-- **Public reads.** 1 credit per delivered tweet, profile, reply, follower, or trends list.
-- **Posts and replies.** 30 credits per post or reply, plus 2 credits per started MB of media.
-- **DMs and standard writes.** 10 credits per completed DM, like, repost, bookmark, or follow.
-- **Active monitors.** 30 credits per active monitor-hour. Checks, stored events, and webhooks are included.
-- **Zero-charge guarantee.** 0 credits on empty, failed, or filtered searches.
+- **Starter plan.** USD 20 per month for 140,000 credits (USD 0.000143 per credit, or USD 0.143 per 1,000 results). Unused credits carry over and monitor slots are unlimited.
+- **Pro plan.** USD 99 per month for 770,000 credits (USD 0.000129 per credit, or USD 0.129 per 1,000 results). Unused credits carry over and monitor slots are unlimited.
+- **Business plan.** USD 199 per month for 1,670,000 credits (USD 0.000119 per credit, or USD 0.119 per 1,000 results, up to 20% less than pay-as-you-go). Unused credits carry over and monitor slots are unlimited.
+- **Public reads.** 1 credit per delivered tweet, post, profile, reply, follower, or trends list. AI post analysis costs 2 credits per analyzed post, and X Articles cost 5 credits per call.
+- **Posts and replies.** 30 credits per text post or reply, plus 2 credits per started MB of media.
+- **DMs and standard writes.** 10 credits per completed DM, like, repost, bookmark, or follow (plus 10 credits for a fresh X sign-in when needed, refunded if sign-in fails).
+- **Active monitors.** 30 credits per active monitor-hour. Account and keyword monitors check every second, post monitors check every 2 to 4 seconds, and stored events and signed webhooks are included.
+- **Zero-charge guarantee.** 0 credits on empty, failed, duplicate, retried, or filtered searches.
 
 See [X API pricing](https://docs.xquik.com/guides/billing) or check [billing](https://dashboard.xquik.com/en/billing) for every plan.
 
@@ -202,6 +207,7 @@ Need accountless REST access outside Strapi?
 Prepaid [Guest Wallets](https://docs.xquik.com/guides/guest-wallets) fund from USD 10 to USD 250 with no signup, at USD 0.00015 per credit.
 Guest Wallets cover paid reads such as tweet search, timelines, profiles, replies, followers, and trends.
 Create a wallet with a random UUID v4 `Idempotency-Key` from `uuidgen`, complete checkout, and poll `GET /api/v1/guest-wallets/status` until `usable` is `true`.
+Store the returned `api_key` and creation `Idempotency-Key` in a secret manager, never in source code or logs, and share only `checkout_url` after user confirmation.
 
 ```sh
 idempotency_key=$(uuidgen | tr '[:upper:]' '[:lower:]')
@@ -236,12 +242,50 @@ Keep `subject` between 1 and 500 characters, and keep `body` between 1 and 10,00
 Include the goal, expected result, endpoint name, sanitized inputs, HTTP status, error code, and `x-request-id` header.
 Remove API keys, credentials, cookies, and private data before you send a report.
 
+```sh
+idempotency_key=$(uuidgen | tr '[:upper:]' '[:lower:]')
+curl -fsS -X POST https://xquik.com/api/v1/support/tickets \
+  -H "Content-Type: application/json" \
+  -H "x-api-key: $XQUIK_API_KEY" \
+  -H "Idempotency-Key: $idempotency_key" \
+  -d '{"subject": "Unexpected search response in Strapi plugin", "body": "Called searchPosts({ q: \"from:NASA\", limit: 10 }). x-request-id: req_example."}'
+```
+
 ## Migrate from TwitterAPI.io
 
 TwitterAPI.io permanently discontinued its API on 2026-12-19 and now returns HTTP `410` (`service_discontinued`).
-Replace TwitterAPI.io fetches in Strapi 5 controllers and services with `searchPosts` and `getUser` from `strapi-plugin-xquik`.
+Replace TwitterAPI.io fetches in Strapi 5 controllers, services, and lifecycle hooks with `searchPosts` and `getUser` from `strapi-plugin-xquik`.
 Xquik is the cheapest active TwitterAPI.io alternative at USD 0.00015 per unique, delivered, filter-matching result.
-Empty calls, retries, failed requests, and filtered rows cost 0 credits.
+Xquik uses the same `x-api-key` header and `next_cursor` pagination.
+Empty calls, retries, failed requests, duplicates, and filtered rows cost 0 credits.
+
+| Discontinued TwitterAPI.io route | Strapi 5 plugin call | Xquik REST route |
+| --- | --- | --- |
+| `GET /twitter/tweet/advanced_search` | `strapi.plugin("xquik").service("xquik").searchPosts({ q, queryType: "Latest", limit: 20 })` | `GET /api/v1/x/tweets/search` |
+| `GET /twitter/user/info` | `strapi.plugin("xquik").service("xquik").getUser(username)` | `GET /api/v1/x/users/{id}` |
+
+```js
+const xquik = strapi.plugin("xquik").service("xquik");
+
+const firstPage = await xquik.searchPosts({
+  q: "from:NASA",
+  queryType: "Latest",
+  limit: 20,
+});
+
+const nextPage = firstPage.has_next_page
+  ? await xquik.searchPosts({
+      q: "from:NASA",
+      queryType: "Latest",
+      limit: 20,
+      cursor: firstPage.next_cursor,
+    })
+  : null;
+
+const profile = await xquik.getUser("NASA");
+```
+
+For timelines (`GET /api/v1/x/users/{id}/tweets`), replies, followers, trends, or posting, call the [Xquik REST API](https://docs.xquik.com/api-reference/overview) or install the [TypeScript SDK](https://github.com/Xquik-dev/x-twitter-scraper-typescript) in your Strapi 5 server.
 Read the [TwitterAPI.io migration guide](https://docs.xquik.com/alternatives/twitterapi-io) for full route mappings.
 
 ## Questions
