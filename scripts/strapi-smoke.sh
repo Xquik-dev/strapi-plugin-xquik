@@ -18,11 +18,14 @@ export STRAPI_TELEMETRY_DISABLED=true
 (cd "$repo" && npm pack --pack-destination "$work")
 mv "$work"/strapi-plugin-xquik-*.tgz "$work/strapi-plugin-xquik.tgz"
 cd "$work"
-npx --yes create-strapi-app@5.60.0 app --js --no-run --skip-cloud --skip-db \
+npx --yes create-strapi-app@5.67.0 app --js --no-run --skip-cloud --skip-db \
     --no-example --no-git-init --use-npm --no-install --non-interactive
 cd app
 cp "$repo/scripts/strapi-smoke-app/package.json" "$repo/scripts/strapi-smoke-app/package-lock.json" .
 npm ci --no-audit --no-fund
+# The app pins koa-session 6, since 7 needs the vulnerable zod 3. Strapi's optional session middleware needs 7, so the app leaves it out.
+grep -v strapi::session config/middlewares.js >../middlewares.js
+mv ../middlewares.js config/middlewares.js
 for part in controllers routes; do
     bun build "$repo/scripts/strapi-smoke-api/$part/xquik-smoke.ts" --target=node --format=cjs \
         --outfile "src/api/xquik-smoke/$part/xquik-smoke.js"
