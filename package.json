@@ -22,7 +22,16 @@
     "pay-per-use",
     "guest-wallets",
     "mpp",
-    "mcp"
+    "mcp",
+    "twitter-scraper",
+    "tweet-scraper",
+    "search-tweets",
+    "twitter-automation",
+    "twitterapi-io-alternative",
+    "twitter-trends",
+    "twitter-monitor",
+    "twitter-mcp",
+    "x-mcp"
   ],
   "homepage": "https://xquik.com",
   "bugs": {
