@@ -11,9 +11,9 @@ Run Twitter search and tweet search to pull Twitter data into your CMS.
 Scrape tweets on demand from your Strapi 5 backend.
 
 Xquik is the cheapest X (Twitter) API and Twitter scraper service per unique, delivered, filter-matching result.
-Pay-as-you-go top-ups start at USD 0.00015 per result, and Business plans drop the rate to USD 0.00012 per result.
-Public reads and search run on Xquik's own infrastructure with no X (Twitter) developer account, no cookies, and no connected X account.
-Connected X (Twitter) accounts serve only posting and write actions.
+Pay-as-you-go top-ups cost USD 0.00015 per result, and Business plans drop the rate to USD 0.00012 per result.
+Public reads need no X developer account and no connected X account.
+Posting and other writes need a connected X account.
 
 Xquik is the world's fastest and cheapest X (Twitter) scraper service with the most complete X (Twitter) data.
 Most other Apify Actors charge before filtering or deduplication.
@@ -258,7 +258,7 @@ TwitterAPI.io permanently discontinued its API on 2026-12-19 and now returns HTT
 Replace TwitterAPI.io fetches in Strapi 5 controllers, services, and lifecycle hooks with `searchPosts` and `getUser` from `strapi-plugin-xquik`.
 Xquik is the cheapest active TwitterAPI.io alternative at USD 0.00015 per unique, delivered, filter-matching result.
 Xquik uses the same `x-api-key` header and `next_cursor` pagination.
-Empty calls, failed requests, duplicates, and filtered rows cost 0 credits.
+Empty, failed, duplicate, or filtered reads cost 0 credits.
 
 | Discontinued TwitterAPI.io route | Strapi 5 plugin call | Xquik REST route |
 | --- | --- | --- |
@@ -293,10 +293,10 @@ Read the [TwitterAPI.io migration guide](https://docs.xquik.com/alternatives/twi
 
 ### Do I need an X (Twitter) developer account?
 
-No. Run Twitter search without account credentials or an X account, using 1 Xquik API key on Xquik's own infrastructure.
+No. Public reads need only an Xquik API key.
 This plugin runs public reads only.
 You need no X developer approval or X (Twitter) developer account.
-Connected X (Twitter) accounts handle only posting and write actions.
+Posting and other writes need a connected X account.
 
 ### Is this the official X (Twitter) API?
 
@@ -320,7 +320,7 @@ See [X (Twitter) API pricing](https://docs.xquik.com/guides/billing) for current
 - X (Twitter) agent plugins for [OpenClaw](https://github.com/Xquik-dev/tweetclaw) and [Hermes Agent](https://github.com/Xquik-dev/hermes-tweet).
 - The [X (Twitter) API documentation source](https://github.com/Xquik-dev/xquik-docs).
 - X (Twitter) integrations for [n8n](https://github.com/Xquik-dev/n8n-nodes-xquik), [Prefect](https://github.com/Xquik-dev/prefect-xquik), [Haystack](https://github.com/Xquik-dev/xquik-haystack), [Paperclip](https://github.com/Xquik-dev/paperclip-plugin-xquik), [Terraform](https://github.com/Xquik-dev/terraform-provider-x-twitter-scraper), [Convex](https://github.com/Xquik-dev/xquik-convex), and [Supabase](https://github.com/Xquik-dev/xquik-supabase).
-- X (Twitter) MCP for [AI agents](https://github.com/Xquik-dev/xquik-mcp), [VS Code](https://github.com/Xquik-dev/xquik-vscode), and [Raycast](https://github.com/Xquik-dev/xquik-raycast).
+- X (Twitter) MCP for [AI agents](https://github.com/Xquik-dev/x-twitter-mcp), [VS Code](https://github.com/Xquik-dev/xquik-vscode), and [Raycast](https://github.com/Xquik-dev/xquik-raycast).
 - [Xquik X (Twitter) API and scraper](https://xquik.com) and the [X (Twitter) API documentation](https://docs.xquik.com/api-reference/overview).
 - [Xquik docs](https://docs.xquik.com), [Xquik llms.txt](https://xquik.com/llms.txt), and [docs llms.txt](https://docs.xquik.com/llms.txt) for AI agents.
 
