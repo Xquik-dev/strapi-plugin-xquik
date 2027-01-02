@@ -70,7 +70,7 @@
     "fast-check": "4.11.0",
     "oxlint": "1.96.0",
     "type-coverage": "2.31.2",
-    "typescript": "5.9.3"
+    "typescript": "7.1.2"
   },
   "peerDependencies": {
     "@strapi/strapi": "^5"
