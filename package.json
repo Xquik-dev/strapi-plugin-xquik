@@ -22,7 +22,16 @@
     "pay-per-use",
     "guest-wallets",
     "mpp",
-    "mcp"
+    "mcp",
+    "twitter-scraper",
+    "tweet-scraper",
+    "search-tweets",
+    "twitter-automation",
+    "twitterapi-io-alternative",
+    "twitter-trends",
+    "twitter-monitor",
+    "twitter-mcp",
+    "x-mcp"
   ],
   "homepage": "https://xquik.com",
   "bugs": {
@@ -67,7 +76,8 @@
     "@strapi/strapi": "^5"
   },
   "overrides": {
-    "minimatch": "11.0.10",
+    "@isaacs/nonrecursive-glob-match": "1.1.15",
+    "minimatch": "11.0.33",
     "semver@>=7.0.0 <7.8.6": "7.8.6"
   },
   "engines": {
