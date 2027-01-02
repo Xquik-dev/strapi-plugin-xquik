@@ -5,8 +5,8 @@ type: software
 abstract: >-
   Strapi X (Twitter) tweet API plugin for Strapi 5 by Xquik. Search X (Twitter)
   posts and tweets & read profiles in your Twitter CMS with the cheapest X
-  (Twitter) data API from USD 0.00015 per result. Drop-in TwitterAPI.io
-  alternative for Strapi 5 backends. Not affiliated with X Corp.
+  (Twitter) data API at USD 0.00015 per result PAYG. Use it as a TwitterAPI.io
+  alternative in Strapi 5 backends. Not affiliated with X Corp.
 authors:
   - name: Xquik
     website: https://xquik.com

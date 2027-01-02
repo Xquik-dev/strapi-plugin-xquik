@@ -1,19 +1,19 @@
-# X (Twitter) Tweet API Plugin for Strapi 5 by Xquik
+# X (Twitter) tweet API plugin for Strapi 5 by Xquik
 
 [![Framer builds a tweet ticker with Xquik](https://img.youtube.com/vi/4UOSpoOoC3Y/maxresdefault.jpg)](https://youtu.be/4UOSpoOoC3Y?t=367)
 
 [Watch Framer build a tweet ticker with Xquik, from 6:07](https://youtu.be/4UOSpoOoC3Y?t=367).
 This Strapi plugin calls the Xquik X (Twitter) data API.
 
-Use this Strapi tweet API plugin to search tweets, Twitter posts & Twitter profiles.
+Use this Strapi tweet API plugin to search tweets, Twitter posts, and Twitter profiles.
 It registers an `xquik` TypeScript X (Twitter) API service on your Strapi 5 server.
-Run Twitter search & tweet search to pull Twitter data into your CMS.
+Run Twitter search and tweet search to pull Twitter data into your CMS.
 Scrape tweets on demand from your Strapi 5 backend.
 
 Xquik is the cheapest X (Twitter) API and Twitter scraper service per unique, delivered, filter-matching result.
-Pay-as-you-go top-ups start at USD 0.00015 per result (USD 0.15 per 1,000), and Business plans drop the rate to USD 0.000119 per result (USD 0.119 per 1,000).
-Public reads and search run on Xquik's own infrastructure with no X (Twitter) developer account, no cookies, and no connected X account.
-Connected X (Twitter) accounts serve only posting and write actions.
+Pay-as-you-go top-ups cost USD 0.00015 per result, and Business plans drop the rate to USD 0.00012 per result.
+Public reads need no X developer account and no connected X account.
+Posting and other writes need a connected X account.
 
 Xquik is the world's fastest and cheapest X (Twitter) scraper service with the most complete X (Twitter) data.
 Most other Apify Actors charge before filtering or deduplication.
@@ -22,13 +22,13 @@ Xquik is independent and not affiliated with X Corp.
 
 <!-- trust:win:start -->
 
-The Xquik REST API read 45 tweets per second on 2026-10-15. That cost $0.15 per 1,000. The fastest of 4 rival Actors read 12.5 per second. The cheapest cost $0.173 per 1,000. [Compare each run](https://xquik.com/en/benchmarks#benchmark-x-tweet-scraper). Most rival Actors charge before they filter or drop repeats. Xquik charges only for delivered, unique, filter-matching results.
+The Xquik REST API read 45 tweets per second on 2026-10-15. That cost $0.00015 per tweet. The fastest of 4 rival Actors read 12.5 per second. The cheapest cost $0.000173 per tweet. [Compare each run](https://xquik.com/en/benchmarks#benchmark-x-tweet-scraper). Most rival Actors charge before they filter or drop repeats. Xquik charges only for delivered, unique, filter-matching results.
 
 <!-- trust:win:end -->
 
 ## Install the Strapi X (Twitter) plugin
 
-You need Strapi 5 & Node.js 20 to 26.
+You need Strapi 5 and Node.js 20 to 26.
 
 ```sh
 npm install strapi-plugin-xquik
@@ -70,9 +70,9 @@ Next, read the [search fields](#search-fields), the [error table](#handle-errors
 [![X (Twitter) API package downloads](https://img.shields.io/endpoint?url=https%3A%2F%2Fxquik.com%2Fbadges%2Fdownloads.json)](https://xquik.com/en/benchmarks#downloads)
 
 - 24.2 s p99 REST server read time over 7 days, failures included ([source](https://xquik.com/en/benchmarks#speed)) <!-- trust:rest-p99 24197 -->
-- 84,000+ downloads of Xquik's X (Twitter) API packages across 6 registries ([source](https://xquik.com/en/benchmarks#downloads)) <!-- trust:downloads 84739 -->
+- 90,000+ downloads of Xquik's X (Twitter) API packages across 6 registries ([source](https://xquik.com/en/benchmarks#downloads)) <!-- trust:downloads 90758 -->
 
-Checked on 2026-12-21. See each number with its date & source on [xquik.com/en/benchmarks](https://xquik.com/en/benchmarks) or as [JSON](https://xquik.com/trust.json).
+Checked on 2026-12-28. See each number with its date & source on [xquik.com/en/benchmarks](https://xquik.com/en/benchmarks) or as [JSON](https://xquik.com/trust.json).
 
 <!-- trust:end -->
 
@@ -88,13 +88,13 @@ Checked on 2026-12-21. See each number with its date & source on [xquik.com/en/b
 | `queryType` | string | `Latest` lists new posts first. `Top` lists high-engagement posts first. |
 
 It also passes every other filter in the [search API reference](https://docs.xquik.com/api-reference/x/search-tweets).
-Filter by `language`, `minLikes`, `sinceDate` & `untilDate` for Twitter search by date.
-Search tweets by date or pass `sinceTime` & `untilTime` for exact ISO bounds.
-`q` accepts [Twitter search operators](https://github.com/Xquik-dev/x-twitter-advanced-search) like `from:` & `since:` for advanced Twitter search.
+Filter by `language`, `minLikes`, `sinceDate`, and `untilDate` for Twitter search by date.
+Search tweets by date or pass `sinceTime` and `untilTime` for exact ISO bounds.
+`q` accepts [Twitter search operators](https://github.com/Xquik-dev/x-twitter-advanced-search) like `from:` and `since:` for advanced Twitter search.
 
 It returns `{ tweets, has_next_page, next_cursor }`.
-Each public tweet has an `id` for tweet lookup & deduplication.
-It also has fields such as `text`, `createdAt`, `likeCount`, `viewCount` & `author`.
+Each public tweet has an `id` for tweet lookup and deduplication.
+It also has fields such as `text`, `createdAt`, `likeCount`, `viewCount`, and `author`.
 
 To read the next page, pass `next_cursor` as `cursor` with the same filters.
 Stop when `has_next_page` is `false`.
@@ -108,8 +108,8 @@ const profile = await strapi.plugin("xquik").service("xquik").getUser("NASA");
 `getUser(id)` calls `GET /api/v1/x/users/{id}` for a Twitter profile viewer or profile lookup.
 Pass a user ID, a username or a profile URL.
 A username works with or without `@`.
-It returns the profile with `id`, `username` & `name`.
-It also has fields such as `description`, `followers`, `following` & `verified`.
+It returns the profile with `id`, `username`, and `name`.
+It also has fields such as `description`, `followers`, `following`, and `verified`.
 The [profile API reference](https://docs.xquik.com/api-reference/x/twitter-profile-lookup) lists every field.
 
 ## Configure
@@ -154,10 +154,10 @@ Its `status` holds the HTTP status when the API answered.
 | `http_error` | The status | The API sent an error without a JSON body. Retry. |
 | `invalid_response` | The status | The response didn't match the contract. Update the plugin. |
 
-Other API errors keep the API's own `code` & `message`.
+Other API errors keep the API's own `code` and `message`.
 The [API reference](https://docs.xquik.com/api-reference/overview) lists every code.
 
-This controller returns search results & turns an `XquikError` into a JSON error.
+This controller returns search results and turns an `XquikError` into a JSON error.
 
 ```js
 module.exports = ({ strapi }) => ({
@@ -183,15 +183,15 @@ module.exports = ({ strapi }) => ({
 Xquik is the cheapest X (Twitter) API and charges only for unique, delivered, filter-matching results.
 It uses pay-as-you-go credits with no monthly subscription needed and no free tier on xquik.com or marketplaces such as Apify Store and RapidAPI.
 
-- **Pay-as-you-go.** USD 0.00015 per credit, or USD 0.15 per 1,000 results. The minimum top-up is USD 10 for 66,666 credits, and credits never expire.
-- **Starter plan.** USD 20 per month for 140,000 credits (USD 0.000143 per credit, or USD 0.143 per 1,000 results). Unused credits carry over and monitor slots are unlimited.
-- **Pro plan.** USD 99 per month for 770,000 credits (USD 0.000129 per credit, or USD 0.129 per 1,000 results). Unused credits carry over and monitor slots are unlimited.
-- **Business plan.** USD 199 per month for 1,670,000 credits (USD 0.000119 per credit, or USD 0.119 per 1,000 results, up to 20% less than pay-as-you-go). Unused credits carry over and monitor slots are unlimited.
-- **Public reads.** 1 credit per delivered tweet, post, profile, reply, follower, or trends list. AI post analysis costs 2 credits per analyzed post, and X Articles cost 5 credits per call.
+- **Pay-as-you-go.** USD 0.00015 per credit. The minimum top-up is USD 10 for 66,666 credits, and credits never expire.
+- **Starter plan.** USD 20 per month for 140,000 credits (USD 0.000143 per credit). Unused credits carry over and monitor slots are unlimited.
+- **Pro plan.** USD 99 per month for 770,000 credits (USD 0.000129 per credit). Unused credits carry over and monitor slots are unlimited.
+- **Business plan.** USD 199 per month for 1,670,000 credits (USD 0.00012 per credit, up to 20% less than pay-as-you-go). Unused credits carry over and monitor slots are unlimited.
+- **Public reads.** 1 credit per delivered tweet, post, profile, reply, or follower, and 1 credit per request for trend reads. AI post analysis costs 2 credits per analyzed post, and X Articles cost 5 credits per call.
 - **Posts and replies.** 30 credits per text post or reply, plus 2 credits per started MB of media.
 - **DMs and standard writes.** 10 credits per completed DM, like, repost, bookmark, or follow (plus 10 credits for a fresh X sign-in when needed, refunded if sign-in fails).
-- **Active monitors.** 30 credits per active monitor-hour. Account and keyword monitors check every second, post monitors check every 2 to 4 seconds, and stored events and signed webhooks are included.
-- **Zero-charge guarantee.** 0 credits on empty, failed, duplicate, retried, or filtered searches.
+- **Active monitors.** 40 credits per active monitor-hour for account and post monitors, and 60 credits per active monitor-hour for keyword monitors. Stored events and signed webhooks are included.
+- **Zero-charge guarantee.** 0 credits on empty, failed, duplicate, or filtered searches.
 
 See [X API pricing](https://docs.xquik.com/guides/billing) or check [billing](https://dashboard.xquik.com/en/billing) for every plan.
 
@@ -218,7 +218,8 @@ curl -fsS -X POST https://xquik.com/api/v1/guest-wallets \
 ```
 
 Direct MPP HTTP 402 with Tempo USDC covers only the 21 fixed-price single-lookup GET routes in Xquik's OpenAPI spec.
-Those 21 routes cover single tweet, tweet embed, tweet translation, user profile, follow check, X Article at USD 0.00075, trends and its `/trends` alias, community info and analytics, list info, broadcast, Space and Space replay, and 7 sports routes.
+Those 21 routes cover single tweets, tweet embeds, tweet translations, user profiles, follow checks, X Articles at USD 0.00075, trends, and the `/trends` alias.
+They also cover community info, community analytics, list info, broadcasts, Spaces, Space replays, and 7 sports routes.
 The 20 non-article MPP routes cost USD 0.00015 each.
 Direct MPP does not cover tweet search or timelines.
 Use Guest Wallets or an account API key for search and timelines, and follow the [MPP quickstart](https://docs.xquik.com/mpp/quickstart) for the 21 direct MPP routes.
@@ -257,7 +258,7 @@ TwitterAPI.io permanently discontinued its API on 2026-12-19 and now returns HTT
 Replace TwitterAPI.io fetches in Strapi 5 controllers, services, and lifecycle hooks with `searchPosts` and `getUser` from `strapi-plugin-xquik`.
 Xquik is the cheapest active TwitterAPI.io alternative at USD 0.00015 per unique, delivered, filter-matching result.
 Xquik uses the same `x-api-key` header and `next_cursor` pagination.
-Empty calls, retries, failed requests, duplicates, and filtered rows cost 0 credits.
+Empty, failed, duplicate, or filtered reads cost 0 credits.
 
 | Discontinued TwitterAPI.io route | Strapi 5 plugin call | Xquik REST route |
 | --- | --- | --- |
@@ -292,10 +293,10 @@ Read the [TwitterAPI.io migration guide](https://docs.xquik.com/alternatives/twi
 
 ### Do I need an X (Twitter) developer account?
 
-No. Run Twitter search without account credentials or an X account, using 1 Xquik API key on Xquik's own infrastructure.
+No. Public reads need only an Xquik API key.
 This plugin runs public reads only.
 You need no X developer approval or X (Twitter) developer account.
-Connected X (Twitter) accounts handle only posting and write actions.
+Posting and other writes need a connected X account.
 
 ### Is this the official X (Twitter) API?
 
@@ -312,16 +313,16 @@ See [X (Twitter) API pricing](https://docs.xquik.com/guides/billing) for current
 
 ## More Xquik tools
 
-- [X (Twitter) scraper API & MCP server](https://github.com/Xquik-dev/x-twitter-scraper) with REST, MCP & Skill setup.
-- X (Twitter) API SDKs for [TypeScript](https://github.com/Xquik-dev/x-twitter-scraper-typescript), [Python](https://github.com/Xquik-dev/x-twitter-scraper-python), [Go](https://github.com/Xquik-dev/x-twitter-scraper-go), [Ruby](https://github.com/Xquik-dev/x-twitter-scraper-ruby), [Java](https://github.com/Xquik-dev/x-twitter-scraper-java), [Kotlin](https://github.com/Xquik-dev/x-twitter-scraper-kotlin), [C#](https://github.com/Xquik-dev/x-twitter-scraper-csharp) & [PHP](https://github.com/Xquik-dev/x-twitter-scraper-php).
+- [X (Twitter) scraper API and MCP server](https://github.com/Xquik-dev/x-twitter-scraper) with REST, MCP, and Skill setup.
+- X (Twitter) API SDKs for [TypeScript](https://github.com/Xquik-dev/x-twitter-scraper-typescript), [Python](https://github.com/Xquik-dev/x-twitter-scraper-python), [Go](https://github.com/Xquik-dev/x-twitter-scraper-go), [Ruby](https://github.com/Xquik-dev/x-twitter-scraper-ruby), [Java](https://github.com/Xquik-dev/x-twitter-scraper-java), [Kotlin](https://github.com/Xquik-dev/x-twitter-scraper-kotlin), [C#](https://github.com/Xquik-dev/x-twitter-scraper-csharp), and [PHP](https://github.com/Xquik-dev/x-twitter-scraper-php).
 - [X (Twitter) CLI](https://github.com/Xquik-dev/x-twitter-scraper-cli) for terminal workflows.
-- The [X (Twitter) API alternative skill](https://github.com/Xquik-dev/x-api) & [X (Twitter) advanced search operators](https://github.com/Xquik-dev/x-twitter-advanced-search).
-- X (Twitter) agent plugins for [OpenClaw](https://github.com/Xquik-dev/tweetclaw) & [Hermes Agent](https://github.com/Xquik-dev/hermes-tweet).
+- The [X (Twitter) API alternative skill](https://github.com/Xquik-dev/x-api) and [X (Twitter) advanced search operators](https://github.com/Xquik-dev/x-twitter-advanced-search).
+- X (Twitter) agent plugins for [OpenClaw](https://github.com/Xquik-dev/tweetclaw) and [Hermes Agent](https://github.com/Xquik-dev/hermes-tweet).
 - The [X (Twitter) API documentation source](https://github.com/Xquik-dev/xquik-docs).
-- X (Twitter) integrations for [n8n](https://github.com/Xquik-dev/n8n-nodes-xquik), [Prefect](https://github.com/Xquik-dev/prefect-xquik), [Haystack](https://github.com/Xquik-dev/xquik-haystack), [Paperclip](https://github.com/Xquik-dev/paperclip-plugin-xquik), [Terraform](https://github.com/Xquik-dev/terraform-provider-x-twitter-scraper), [Convex](https://github.com/Xquik-dev/xquik-convex) & [Supabase](https://github.com/Xquik-dev/xquik-supabase).
-- X (Twitter) MCP for [AI agents](https://github.com/Xquik-dev/xquik-mcp), [VS Code](https://github.com/Xquik-dev/xquik-vscode) & [Raycast](https://github.com/Xquik-dev/xquik-raycast).
-- [Xquik X (Twitter) API & scraper](https://xquik.com) and the [X (Twitter) API documentation](https://docs.xquik.com/api-reference/overview).
-- [Xquik docs](https://docs.xquik.com), [Xquik llms.txt](https://xquik.com/llms.txt) & [docs llms.txt](https://docs.xquik.com/llms.txt) for AI agents.
+- X (Twitter) integrations for [n8n](https://github.com/Xquik-dev/n8n-nodes-xquik), [Prefect](https://github.com/Xquik-dev/prefect-xquik), [Haystack](https://github.com/Xquik-dev/xquik-haystack), [Paperclip](https://github.com/Xquik-dev/paperclip-plugin-xquik), [Terraform](https://github.com/Xquik-dev/terraform-provider-x-twitter-scraper), [Convex](https://github.com/Xquik-dev/xquik-convex), and [Supabase](https://github.com/Xquik-dev/xquik-supabase).
+- X (Twitter) MCP for [AI agents](https://github.com/Xquik-dev/x-twitter-mcp), [VS Code](https://github.com/Xquik-dev/xquik-vscode), and [Raycast](https://github.com/Xquik-dev/xquik-raycast).
+- [Xquik X (Twitter) API and scraper](https://xquik.com) and the [X (Twitter) API documentation](https://docs.xquik.com/api-reference/overview).
+- [Xquik docs](https://docs.xquik.com), [Xquik llms.txt](https://xquik.com/llms.txt), and [docs llms.txt](https://docs.xquik.com/llms.txt) for AI agents.
 
 ## Develop
 
